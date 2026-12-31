@@ -17,10 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://danieltsen.com/builds.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23080B10%22/%3E%3Cpath%20d%3D%22M6%2011h20M6%2021h20M11%206v20M21%206v20%22%20stroke%3D%22%231F2833%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2221%22%20cy%3D%2211%22%20r%3D%224%22%20fill%3D%22%23FFB547%22/%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2221%22%20r%3D%222.5%22%20fill%3D%22%2362D6F5%22/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap&text=%E4%B8%AD%E4%BA%BA%E5%85%81%E5%8F%B0%E5%90%8B%E5%9F%B9%E5%AD%B8%E5%AE%B6%E5%BA%AD%E6%89%8D%E6%94%AF%E6%94%B6%E6%98%B1%E6%9B%BE%E6%9F%A5%E6%B5%A9%E7%94%9F%E7%95%AB%E7%A0%94%E7%A7%91%E7%A9%B6%E8%82%B2%E8%98%87%E8%A8%88%E8%AA%BF%E9%AB%98%E9%BD%8A">
+<link rel="preload" href="assets/fonts/archivo-500-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -29,7 +28,7 @@
 <header class="top">
   <div class="top-in">
     <a class="brand" href="index.html" aria-label="Daniel Tsen, back to the city map"><img class="avatar" src="assets/img/me-face.webp" alt="" width="320" height="320"><b>Daniel Tsen</b><span lang="zh-Hant">曾浩允</span></a>
-    <nav class="tabs" aria-label="Pages"><a href="index.html"><i>MAP</i>City</a><a href="about.html"><i>D4</i>About</a><a href="simulation.html"><i>D2</i>Simulation</a><a href="peptides.html"><i>B2</i>Peptides</a><a href="exoplanet.html"><i>F1</i>Exoplanet</a><a href="builds.html" aria-current="page"><i>F4</i>Builds</a><a href="honors.html"><i>B4</i>Honors</a></nav>
+    <nav class="tabs" aria-label="Pages"><a href="index.html"><i>MAP</i>City</a><a href="about.html"><i>D4</i>About</a><a href="simulation.html"><i>D2</i>Simulation</a><a href="peptides.html"><i>B2</i>Peptides</a><a href="exoplanet.html"><i>F1</i>Exoplanet</a><a href="builds.html" aria-current="page"><i>F4</i>Builds<span class="tab-mark" aria-hidden="true"></span></a><a href="honors.html"><i>B4</i>Honors</a></nav>
   </div>
 </header>
 <main id="main" class="page">
@@ -88,11 +87,12 @@
           </div>
           <div class="prose"><p>The bound adds up the water-column differences in the five loops (237.16 cm) and the air pockets riding up the outlet. At the reference setup (5 loops, 30% submersion, 3.163 rad/s) we measured 142.6 cm, and every run stayed under the bound. The gap has two causes. The water in each loop only reaches part of its maximum level difference, and some water runs back down past the air pockets and lets air escape.</p>
           <p>More loops pushed water higher: 82 cm with 3, 102.3 with 4, 142.6 with 5. Lift rose in a straight line with submersion, up to 170.7 cm at 50%, though at 100% there’s no air at all and lift drops to zero, so there has to be an optimum. A narrower tube made almost no difference (148.2 cm against 142.6). Speed didn’t matter until about 4 rad/s. Past that the pump couldn’t fill each loop, and the waves in the tub scattered the readings.</p></div>
+          <figure class="chart"><svg viewBox="0 0 300 140" role="img" aria-labelledby="pump-ch-t"><title id="pump-ch-t">Lift in centimetres: 82 with 3 loops, 102.3 with 4, 142.6 with 5. The model bound for 5 loops is 379.</title><line class="ch-grid" x1="62.0" x2="62.0" y1="12" y2="114"/><text class="ch-tick" x="62.0" y="132" text-anchor="middle">0</text><line class="ch-grid" x1="115.5" x2="115.5" y1="12" y2="114"/><text class="ch-tick" x="115.5" y="132" text-anchor="middle">100</text><line class="ch-grid" x1="169.0" x2="169.0" y1="12" y2="114"/><text class="ch-tick" x="169.0" y="132" text-anchor="middle">200</text><line class="ch-grid" x1="222.5" x2="222.5" y1="12" y2="114"/><text class="ch-tick" x="222.5" y="132" text-anchor="middle">300</text><line class="ch-grid" x1="276.0" x2="276.0" y1="12" y2="114"/><text class="ch-tick" x="276.0" y="132" text-anchor="middle">400</text><text class="ch-lab" x="0" y="33">3 loops</text><rect class="ch-bar" x="62" y="20" width="43.9" height="18"/><text class="ch-val" x="111.9" y="33">82</text><text class="ch-lab" x="0" y="67">4 loops</text><rect class="ch-bar" x="62" y="54" width="54.7" height="18"/><text class="ch-val" x="122.7" y="67">102.3</text><text class="ch-lab" x="0" y="101">5 loops</text><rect class="ch-bar" x="62" y="88" width="76.3" height="18"/><text class="ch-val" x="144.3" y="101">142.6</text><line class="ch-gap" x1="184.3" x2="264.8" y1="97" y2="97"/><line class="ch-bound" x1="264.8" x2="264.8" y1="82" y2="112"/><text class="ch-tick" x="264.8" y="78" text-anchor="end">379 bound</text></svg><figcaption><b>Fig. 2</b> Lift in cm against coil count at the reference setup (30% submersion, 3.163 rad/s). The dashed mark is the model’s 379 cm bound for 5 loops.</figcaption></figure>
         </div>
       </div>
       <div class="gallery g2 notes">
-        <figure class="shot"><img src="assets/img/pump-notes-1.webp" width="1000" height="1293" loading="lazy" alt="Handwritten derivation of the total volume of the spiral tube" data-zoom><figcaption><b>Fig. 2</b> Spiral volume, by hand.</figcaption></figure>
-        <figure class="shot"><img src="assets/img/pump-notes-2.webp" width="1000" height="1293" loading="lazy" alt="Handwritten integral of secant cubed used in the arc-length calculation" data-zoom><figcaption><b>Fig. 3</b> The arc-length integral.</figcaption></figure>
+        <figure class="shot"><img class="mat" src="assets/img/pump-notes-1.webp" width="1000" height="1293" loading="lazy" alt="Handwritten derivation of the total volume of the spiral tube" data-zoom><figcaption><b>Fig. 3</b> Spiral volume, by hand.</figcaption></figure>
+        <figure class="shot"><img class="mat" src="assets/img/pump-notes-2.webp" width="1000" height="1293" loading="lazy" alt="Handwritten integral of secant cubed used in the arc-length calculation" data-zoom><figcaption><b>Fig. 4</b> The arc-length integral.</figcaption></figure>
       </div>
       <div class="logs">
         <article class="log"><span class="when">Night builds</span><p>Two-way valves let the air pockets flow backward, so I swapped them for one-way valves. Then I hunted leaks, tuned submersion depth, and widened the pipes so siphoning stopped faking the height readings. Power up, shut down, pull it out of the water, again. It works best horizontally.</p></article>
@@ -117,14 +117,14 @@
         </div>
       </div>
       <div class="gallery g3">
-        <figure class="shot chart"><img src="assets/img/ruler-graph-force.webp" width="550" height="321" loading="lazy" alt="Graph of ejection speed against applied force with a linear fit, R squared 0.9769" data-zoom><figcaption><b>Fig. 4</b> Speed vs force.</figcaption></figure>
-        <figure class="shot chart"><img src="assets/img/ruler-graph-distance.webp" width="642" height="331" loading="lazy" alt="Graph of ejection speed against distance of applied force with a linear fit, R squared 0.9992" data-zoom><figcaption><b>Fig. 5</b> Speed vs distance from the pivot.</figcaption></figure>
-        <figure class="shot chart"><img src="assets/img/ruler-graph-mass.webp" width="547" height="322" loading="lazy" alt="Graph of ejection speed against ball mass with a linear fit, R squared 0.9694" data-zoom><figcaption><b>Fig. 6</b> Speed vs ball mass.</figcaption></figure>
+        <figure class="shot chart"><img src="assets/img/ruler-graph-force.webp" width="550" height="321" loading="lazy" alt="Graph of ejection speed against applied force with a linear fit, R squared 0.9769" data-zoom><figcaption><b>Fig. 5</b> Speed vs force.</figcaption></figure>
+        <figure class="shot chart"><img src="assets/img/ruler-graph-distance.webp" width="642" height="331" loading="lazy" alt="Graph of ejection speed against distance of applied force with a linear fit, R squared 0.9992" data-zoom><figcaption><b>Fig. 6</b> Speed vs distance from the pivot.</figcaption></figure>
+        <figure class="shot chart"><img src="assets/img/ruler-graph-mass.webp" width="547" height="322" loading="lazy" alt="Graph of ejection speed against ball mass with a linear fit, R squared 0.9694" data-zoom><figcaption><b>Fig. 7</b> Speed vs ball mass.</figcaption></figure>
       </div>
       <div class="gallery g4">
-        <figure class="shot chart"><img src="assets/img/ruler-fbd-1.webp" width="1000" height="724" loading="lazy" alt="Free-body diagram of a ball between two angled rulers before force is applied" data-zoom><figcaption><b>Fig. 7</b> Before the push.</figcaption></figure>
-        <figure class="shot chart"><img src="assets/img/ruler-fbd-2.webp" width="1000" height="749" loading="lazy" alt="Free-body diagram of the bent rulers ejecting the ball" data-zoom><figcaption><b>Fig. 8</b> During the push.</figcaption></figure>
-        <figure class="shot"><img src="assets/img/ruler-sensor.webp" width="700" height="933" loading="lazy" alt="Arduino with a breadboard and an FSR402 force sensor on a cutting mat" data-zoom><figcaption><b>Fig. 9</b> The force sensor rig.</figcaption></figure>
+        <figure class="shot chart"><img class="mat" src="assets/img/ruler-fbd-1.webp" width="1000" height="724" loading="lazy" alt="Free-body diagram of a ball between two angled rulers before force is applied" data-zoom><figcaption><b>Fig. 8</b> Before the push.</figcaption></figure>
+        <figure class="shot chart"><img class="mat" src="assets/img/ruler-fbd-2.webp" width="1000" height="749" loading="lazy" alt="Free-body diagram of the bent rulers ejecting the ball" data-zoom><figcaption><b>Fig. 9</b> During the push.</figcaption></figure>
+        <figure class="shot"><img src="assets/img/ruler-sensor.webp" width="700" height="933" loading="lazy" alt="Arduino with a breadboard and an FSR402 force sensor on a cutting mat" data-zoom><figcaption><b>Fig. 10</b> The force sensor rig.</figcaption></figure>
         <figure class="shot"><video data-auto muted loop playsinline preload="none" width="800" height="450" poster="assets/video/ruler-launch-poster.webp"><source src="assets/video/ruler-launch.mp4" type="video/mp4"></video><figcaption><b>Rec. 2</b> The launch. From the tournament deck.</figcaption></figure>
       </div>
     </div>
@@ -142,14 +142,14 @@
           <article class="log"><span class="when">Dec 19, 2024, inspection</span><p>We failed inspection. Our ruler had centimeters on one side and 台吋, Taiwanese inches, on the other. We read 台吋 (3.03 cm) as inches (2.54 cm), and the arm came out <span class="num">11.76 cm</span> over the limit. We cut it down and added hard limits, so it could only reach the neutral stakes, and kept the autonomous routine as it was. That season the team won a mid-season Design Award and the Inspire Award at the VEX V5 Taiwan Open, finished Top 4 there, and reached the quarter-finals.</p></article>
         </div>
         <div class="gallery g2">
-          <figure class="shot wide"><img src="assets/img/vex-23083z-field.webp" width="1200" height="900" loading="lazy" alt="23083Z on the field" data-zoom><figcaption><b>Fig. 10</b> On the field.</figcaption></figure>
+          <figure class="shot wide"><img src="assets/img/vex-23083z-field.webp" width="1200" height="900" loading="lazy" alt="23083Z on the field" data-zoom><figcaption><b>Fig. 11</b> On the field.</figcaption></figure>
           
           <figure class="shot"><img src="assets/img/vex-23083z-front.webp" width="1000" height="1333" loading="lazy" alt="VEX robot 23083Z from the front, with red sprockets and an arm" data-zoom><figcaption class="sr">VEX robot 23083Z from the front, with red sprockets and an arm</figcaption></figure>
-          <figure class="shot"><img src="assets/img/vex-z-stake.webp" width="900" height="1200" loading="lazy" alt="23083Z next to a mobile goal stacked with red and blue rings" data-zoom><figcaption><b>Fig. 11</b> Rings on the stake.</figcaption></figure>
-          <figure class="shot chart"><img src="assets/img/vex-z-sketch-mechs.webp" width="900" height="1172" loading="lazy" alt="Hand sketches of candidate mechanisms: a claw, a shower intake, a four-bar linkage, an articulated forklift and a Peaucellier linkage" data-zoom><figcaption><b>Fig. 12</b> Candidate mechanisms, sketched.</figcaption></figure>
-          <figure class="shot chart"><img src="assets/img/vex-z-sketch-arm.webp" width="900" height="1171" loading="lazy" alt="Sketch combining a four-bar linkage and a claw into one arm with pneumatics" data-zoom><figcaption><b>Fig. 13</b> Combining them into one arm.</figcaption></figure>
-          <figure class="shot"><img src="assets/img/vex-z-gears.webp" width="1000" height="750" loading="lazy" alt="Close-up of green gears and a motor on the drivetrain" data-zoom><figcaption><b>Fig. 14</b> Gearing.</figcaption></figure>
-          <figure class="shot"><img src="assets/img/vex-z-intake.webp" width="900" height="1200" loading="lazy" alt="The intake belt and rollers from the front" data-zoom><figcaption><b>Fig. 15</b> The intake.</figcaption></figure>
+          <figure class="shot"><img src="assets/img/vex-z-stake.webp" width="900" height="1200" loading="lazy" alt="23083Z next to a mobile goal stacked with red and blue rings" data-zoom><figcaption><b>Fig. 12</b> Rings on the stake.</figcaption></figure>
+          <figure class="shot chart"><img class="mat" src="assets/img/vex-z-sketch-mechs.webp" width="900" height="1172" loading="lazy" alt="Hand sketches of candidate mechanisms: a claw, a shower intake, a four-bar linkage, an articulated forklift and a Peaucellier linkage" data-zoom><figcaption><b>Fig. 13</b> Candidate mechanisms, sketched.</figcaption></figure>
+          <figure class="shot chart"><img src="assets/img/vex-z-sketch-arm.webp" width="900" height="1171" loading="lazy" alt="Sketch combining a four-bar linkage and a claw into one arm with pneumatics" data-zoom><figcaption><b>Fig. 14</b> Combining them into one arm.</figcaption></figure>
+          <figure class="shot"><img src="assets/img/vex-z-gears.webp" width="1000" height="750" loading="lazy" alt="Close-up of green gears and a motor on the drivetrain" data-zoom><figcaption><b>Fig. 15</b> Gearing.</figcaption></figure>
+          <figure class="shot"><img src="assets/img/vex-z-intake.webp" width="900" height="1200" loading="lazy" alt="The intake belt and rollers from the front" data-zoom><figcaption><b>Fig. 16</b> The intake.</figcaption></figure>
         </div>
       </div>
       <div class="split">
@@ -160,12 +160,12 @@
           <article class="log"><span class="when">The day before</span><p>We realized we’d misread the starting tiles a day before the competition. So the autonomous routine starts by driving backward to where the code expected to be. It looks weird. It works.</p></article>
         </div>
         <div class="gallery g2">
-          <figure class="shot chart"><img src="assets/img/vex-y-auton-code.webp" width="764" height="816" loading="lazy" alt="Autonomous routine code: a sequence of automove and piston commands with waits" data-zoom><figcaption><b>Fig. 16</b> The autonomous routine, from the notebook.</figcaption></figure>
-          <figure class="shot chart"><img src="assets/img/vex-y-base-cad.webp" width="900" height="996" loading="lazy" alt="Top-down CAD of the 23083Y base with omni wheels, motors and the brain" data-zoom><figcaption><b>Fig. 17</b> Base, in CAD.</figcaption></figure>
-          <figure class="shot chart"><img src="assets/img/vex-y-flywheel-cad.webp" width="700" height="586" loading="lazy" alt="CAD of a chain-driven flywheel with red sprocket" data-zoom><figcaption><b>Fig. 18</b> Flywheel drive.</figcaption></figure>
-          <figure class="shot"><img src="assets/img/vex-y-build-2.webp" width="1000" height="750" loading="lazy" alt="23083Y partly built, with the flywheel tower" data-zoom><figcaption><b>Fig. 19</b> Mid-build.</figcaption></figure>
-          <figure class="shot"><img src="assets/img/vex-y-build-4.webp" width="1000" height="750" loading="lazy" alt="23083Y frame and wings" data-zoom><figcaption><b>Fig. 20</b> Frame and wings.</figcaption></figure>
-          <figure class="shot chart"><img src="assets/img/vex-y-omni-cad.webp" width="800" height="636" loading="lazy" alt="CAD of an omni wheel with a red gear" data-zoom><figcaption><b>Fig. 21</b> Omni wheel, in CAD.</figcaption></figure>
+          <figure class="shot chart"><img src="assets/img/vex-y-auton-code.webp" width="764" height="816" loading="lazy" alt="Autonomous routine code: a sequence of automove and piston commands with waits" data-zoom><figcaption><b>Fig. 17</b> The autonomous routine, from the notebook.</figcaption></figure>
+          <figure class="shot chart"><img class="mat" src="assets/img/vex-y-base-cad.webp" width="900" height="996" loading="lazy" alt="Top-down CAD of the 23083Y base with omni wheels, motors and the brain" data-zoom><figcaption><b>Fig. 18</b> Base, in CAD.</figcaption></figure>
+          <figure class="shot chart"><img src="assets/img/vex-y-flywheel-cad.webp" width="700" height="586" loading="lazy" alt="CAD of a chain-driven flywheel with red sprocket" data-zoom><figcaption><b>Fig. 19</b> Flywheel drive.</figcaption></figure>
+          <figure class="shot"><img src="assets/img/vex-y-build-2.webp" width="1000" height="750" loading="lazy" alt="23083Y partly built, with the flywheel tower" data-zoom><figcaption><b>Fig. 20</b> Mid-build.</figcaption></figure>
+          <figure class="shot"><img src="assets/img/vex-y-build-4.webp" width="1000" height="750" loading="lazy" alt="23083Y frame and wings" data-zoom><figcaption><b>Fig. 21</b> Frame and wings.</figcaption></figure>
+          <figure class="shot chart"><img class="mat" src="assets/img/vex-y-omni-cad.webp" width="800" height="636" loading="lazy" alt="CAD of an omni wheel with a red gear" data-zoom><figcaption><b>Fig. 22</b> Omni wheel, in CAD.</figcaption></figure>
         </div>
       </div>
     </div>

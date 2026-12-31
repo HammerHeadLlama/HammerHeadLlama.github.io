@@ -473,12 +473,10 @@
     var on = hover === L || openId === L.id;
     g.save();
     if (on) {
-      g.shadowColor = 'rgba(255,181,71,0.8)'; g.shadowBlur = 16;
-      g.strokeStyle = '#FFB547'; g.lineWidth = 2;
+      g.strokeStyle = '#FFB547'; g.lineWidth = 2; // a solid 2px outline, no glow (DESIGN.md 3.10)
       g.beginPath(); g.moveTo(p.roof[0][0], p.roof[0][1]); for (var q = 1; q < 4; q++) g.lineTo(p.roof[q][0], p.roof[q][1]); g.closePath(); g.stroke();
       g.beginPath(); g.moveTo(p.d[0], p.d[1]); g.lineTo(p.c[0], p.c[1]); g.lineTo(p.c[0] + p.ox, p.c[1] + p.oy); g.stroke();
       g.beginPath(); g.moveTo(p.d[0], p.d[1]); g.lineTo(p.a[0], p.a[1]); g.lineTo(p.a[0] + p.ox, p.a[1] + p.oy); g.stroke();
-      g.shadowBlur = 0;
     }
     var t = reduce ? 0 : time;
     var s = Math.max(0.55, S * 2.2);
@@ -528,7 +526,7 @@
       g.closePath(); g.fill();
     } else if (L.id === 'home') {
       g.fillStyle = '#26313F'; g.beginPath(); g.moveTo(p.roof[3][0], p.roof[3][1]); g.lineTo(x, y - 18 * s); g.lineTo(p.roof[2][0], p.roof[2][1]); g.closePath(); g.fill();
-      g.fillStyle = 'rgba(255,190,90,' + (0.55 + 0.25 * Math.sin(t * 1.2)) + ')';
+      g.fillStyle = 'rgba(255,190,90,0.7)'; // lit window, steady (no pulsing glow)
       var wd = P(L.b.x0 + (L.b.x1 - L.b.x0) * 0.45, L.b.y1);
       g.fillRect(wd[0] + 8 * S * XSK, wd[1] - 8 * S * HK - 7 * S, 9 * S, 7 * S);
     } else if (L.id === 'post') {
@@ -557,7 +555,7 @@
     var r = labelRect(L), on = hover === L || openId === L.id;
     ctx.fillStyle = on ? 'rgba(255,181,71,0.96)' : 'rgba(10,14,19,0.86)';
     ctx.strokeStyle = on ? '#FFB547' : 'rgba(98,214,245,0.45)'; ctx.lineWidth = 1;
-    roundRect(ctx, r.x, r.y, r.w, r.h, 4); ctx.fill(); ctx.stroke();
+    roundRect(ctx, r.x, r.y, r.w, r.h, 2); ctx.fill(); ctx.stroke();
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = on ? '#0A0D11' : '#E9ECF1';
     ctx.font = '600 ' + r.fs + 'px "IBM Plex Mono", monospace';
@@ -634,9 +632,9 @@
         ctx.stroke(); ctx.setLineDash([]);
       }
       var vx = V.px + (V.x - V.px) * alpha, vy = V.py + (V.y - V.py) * alpha, v = P(vx, vy);
-      var pulse = reduce ? 0 : (time * 1.4) % 1;
-      ctx.strokeStyle = 'rgba(255,181,71,' + (1 - pulse) * 0.8 + ')'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(v[0], v[1], 6 + pulse * 14, 0, 6.283); ctx.stroke();
+      // a steady ring marks you; the dot itself moves, so the ring doesn't need to pulse
+      ctx.strokeStyle = 'rgba(255,181,71,0.55)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(v[0], v[1], 10, 0, 6.283); ctx.stroke();
       ctx.fillStyle = '#FFB547'; ctx.beginPath(); ctx.arc(v[0], v[1], 5.5, 0, 6.283); ctx.fill();
       ctx.fillStyle = '#0A0D11'; ctx.beginPath(); ctx.arc(v[0], v[1], 2, 0, 6.283); ctx.fill();
       ctx.font = '600 10px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#FFB547';
@@ -652,7 +650,7 @@
       var bw = Math.min(maxW, Math.max.apply(null, lines.map(function (l) { return ctx.measureText(l).width; })) + 18);
       var bh = lines.length * 16 + 12;
       var bx = Math.max(6, Math.min(W - bw - 6, p[0] - bw / 2)), by = Math.max(6, p[1] - bh - 14);
-      ctx.fillStyle = 'rgba(233,236,241,0.97)'; roundRect(ctx, bx, by, bw, bh, 6); ctx.fill();
+      ctx.fillStyle = 'rgba(233,236,241,0.97)'; roundRect(ctx, bx, by, bw, bh, 2); ctx.fill();
       ctx.beginPath(); ctx.moveTo(p[0] - 5, by + bh); ctx.lineTo(p[0], by + bh + 7); ctx.lineTo(p[0] + 5, by + bh); ctx.fill();
       ctx.fillStyle = '#0A0D11'; ctx.textAlign = 'left';
       lines.forEach(function (l, q) { ctx.fillText(l, bx + 9, by + 19 + q * 16); });
@@ -842,7 +840,7 @@
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden) pause(false); else if (!userPaused && !reduce && visible) play(false); });
 
-  if (reduce) { userPaused = true; frame(performance.now(), true); if (playBtn) { playBtn.textContent = 'Play'; } }
+  if (reduce) { userPaused = true; frame(performance.now(), true); if (playBtn) { playBtn.textContent = 'Play'; } if (document.fonts) document.fonts.ready.then(function () { if (!running) frame(performance.now(), true); }); }
   else play(false);
 
   // Directory buttons below the map can open panels too.

@@ -6,6 +6,8 @@ Stress-tested the same day by building all of simulation.html from these rules i
 
 The idea: the site is the city on the home map. Each inner page is the inside of one building, and it says where you are with that building's grid code, read straight from `assets/js/city.js` (columns A–G, rows 1–5). Every page carries the same map. No page gets a style of its own.
 
+Dec 31, 2026 design pass (from Daniel's saved design links: heyyashd's motion tells, charles.unemployed's unslop steps, arshan.adili's tab bar): fonts self-hosted, one accent variable, springs and crossfades, still background, plain SVG charts, tab polish. The rules it added are marked **(Dec 31)** below.
+
 Facts come from "Verified record + story beats + held list" only. This file defines no copy. Labels in examples are taken from the current pages.
 
 ---
@@ -61,6 +63,10 @@ Paste this as the `:root` of `site.css` in the build steps. The old names are ke
   --cyan-soft:rgba(98,214,245,.10);
   --cyan-line:rgba(98,214,245,.35);
   --red:#FF6A5C;             /* was #FF5C4D */
+  --accent:var(--amber);     /* (Dec 31) the page's one accent; every UI use reads --accent, never --amber */
+  --accent-hover:var(--amber-hover);
+  --accent-soft:var(--amber-soft);
+  --on-accent:var(--on-amber);
 
   /* type */
   --display:"Archivo","IBM Plex Sans",system-ui,sans-serif;
@@ -93,6 +99,9 @@ Paste this as the `:root` of `site.css` in the build steps. The old names are ke
   --shadow-lift:0 12px 32px rgba(0,0,0,.45);  /* offset shadows only; no 0 0 Npx glows */
   --ease:cubic-bezier(.2,.8,.2,1);
   --dur:180ms;
+  --dur-cross:160ms;         /* (Dec 31) crossfades: page change, swapped text */
+  --spring:var(--ease-out);  /* (Dec 31) a linear() spring where supported, see 3.10 */
+  --dur-spring:420ms;
 
   color-scheme:dark;
 }
@@ -113,12 +122,24 @@ Paste this as the `:root` of `site.css` in the build steps. The old names are ke
 
 Rules: no text at reduced opacity (the `#city-log li` opacity .6 goes; use `--ink-2`). `--line` and `--line-2` are decorative only and never the only edge of a control.
 
+### Accent (Dec 31)
+
+- One accent per page, set in one place: `--accent` (plus `-hover`, `-soft`, `on-`). Every page sets it to amber, because amber's meaning (you, here, interactive) is site-wide and the plate's amber square depends on it. Don't give pages their own hue: that would break the map's colour roles.
+- Amber is for things you can act on or that mark where you are. Results, dates and decorative arrows are not that: Honors results are `--ink`, jump-list arrows are `--ink-3` and turn amber on hover.
+
+### Shape (Dec 31)
+
+- One radius, `--r` (2px), on every box, button, input, figure, canvas label and speech bubble. A nested box's radius is the outer radius minus the inset, never below 0. With 2px, anything inset 2px or more is square.
+- The focus ring never changes the focused element's own radius (no `border-radius` in `:focus-visible`).
+
 ### Type
 
 - **Archivo** at `--display-stretch` (110%) and `--display-weight` (700) for h1, h2, h3, stat numbers, next-stop names and the brand. Not the old 118–125% widths, which shouted. Not 100% either: the prototype showed it reads as a generic grotesk there.
 - **IBM Plex Sans** 400/500/600 for body, ledes, nav and buttons.
 - **IBM Plex Mono** 400/500 for codes, indexes, dates, figure labels, tags, formulas, table heads and data.
-- **Noto Sans TC**: the `text=` subset must hold every CJK character used on the site (currently missing 高中學生科學研究人才培育計畫 and 台吋). Rebuild it from the pages whenever copy changes.
+- **Self-hosted (Dec 31).** All four families are woff2 files in `assets/fonts/` (OFL 1.1, `OFL.txt`), declared in `assets/css/fonts.css`, which every page links before `site.css`. The Archivo and Plex Sans latin files are preloaded. No page loads anything from Google, so the site looks the same offline and on any Windows install (where the old fallback was Segoe UI). Subsets: latin, latin-ext, greek (Δ δ θ ρ on the science pages) and symbols2 (arrows). The two Workshop demos use the same files.
+- **Noto Sans TC**: a 27-character subset file. It must hold every CJK character used on the site; rebuild it whenever copy adds one (steps in `assets/fonts/README.md`).
+- **Numbers (Dec 31):** figures that sit in columns or change while you watch use `font-variant-numeric:tabular-nums` (stats, tables, dates, HUD, readouts, outputs, chart text). Live counters also get a fixed-width slot (`min-width` in `ch`, right-aligned) so a new digit never pushes the next label sideways.
 - Floor: nothing functional under 12px (`--t-12`). Mono uppercase only at `--t-12` with `letter-spacing:.06em`, and only for codes, table heads and `dt` labels.
 - Headings: `text-wrap:balance`, `letter-spacing:-.015em` (h1 `-.02em`), h2 `max-width:20ch`, h1 `max-width:16ch`.
 - Body measure `max-width:42rem`.
@@ -132,6 +153,8 @@ Rules: no text at reduced opacity (the `#city-log li` opacity .6 goes; use `--in
 - Brand: name in Archivo display at 16px, 曾浩允 in Plex Sans 14px `--ink-3`, avatar 28px with a solid 2px `--amber` ring drawn as an offset box-shadow pair (`0 0 0 2px var(--ground),0 0 0 3.5px var(--amber)`). No blur halo.
 - Tab: `<i>` code in mono `--t-12` `--ink-3`, then the name in Plex Sans `--t-14` `--ink-2`. Each tab is at least `--tap` tall.
 - Current tab (`[aria-current="page"]`): name `--ink`, code `--amber`, and a 2px solid amber bottom border. No `box-shadow` glow.
+- **(Dec 31)** The current tab's 2px mark is its own element, `<span class="tab-mark" aria-hidden="true">`, inside the current tab, so a page change slides it to the new tab (3.10). Without it the border still shows.
+- **(Dec 31)** Hover (a `--line-2` underline preview and `--ink` name) only under `@media (hover:hover)`, so it never sticks after a tap. Press: `scale(.97)` for `--dur-press`, released on the spring.
 - Under 820px the tabs scroll sideways under the brand. Keep the edge mask, and keep 44px targets.
 
 ### 3.2 Page hero (inner pages)
@@ -197,7 +220,13 @@ Home (`index.html`) has no page hero. The city map is the hero, and its director
 - Zoomable images keep `data-zoom` and `data-caption`. The lightbox uses `--shadow-lift`, not a glow.
 - `video[data-auto]` keeps `preload="none"` and its poster. The audit P2 (the 2.9 MB video downloads on scroll-in) is fixed in a later step without renaming `data-auto`.
 - `.figrow`: `repeat(auto-fit,minmax(min(100%,17rem),1fr))`, `--s-5` gap, `align-items:start`.
-- Charts and light curves sit on `--ground-2`, never on `#fff`. A white-background source image goes on a `--panel-solid` mat with `--s-2` padding.
+- Charts and light curves sit on `--ground-2`, never on `#fff`. A white-background source image goes on a `--panel-solid` mat with `--s-2` padding: add `class="mat"` to its `<img>` **(Dec 31)**. Keep the raster itself when it's evidence (the AstroImageJ plot, the Orange workflow, hand notes): the mat fixes the glare, the image stays proof.
+
+### 3.6c Charts (Dec 31)
+- New charts are plain inline SVG in the page (`<figure class="chart">`), not images, canvas or a library. Only from numbers already on the page; never traced off a picture.
+- `role="img"` with a `<title>` that states every value. Data marks `--cyan` (`.ch-bar`), bounds and thresholds dashed `--ink-2` (`.ch-bound`), the gap to a bound dotted `--line-2` (`.ch-gap`), gridlines `--line`. Text in Plex Mono, tabular, and the viewBox sized so no label renders under 12px at 390px (300 units wide holds that).
+- On `--ground-2` with a 1px `--line` border and `--r`; `max-width:26rem`. A normal figcaption with its Fig. number in page order.
+- First one: Builds Fig. 2, Wirtz pump lift against coil count with the 379 cm bound.
 - **Wide text diagrams** (`figure.diagram`: sim-loop, the OTP flowchart, anything with small text in a 16:7 frame): under 820px the `<img>` sits in a `.pan` wrapper (`overflow-x:auto`) at `min-width:680px`, and the figcaption stays **outside** the wrapper so it never gets cut off. Tap-to-zoom (`data-zoom`) still works. Photos and recordings don't pan: they scale.
 
 ### 3.6b Log entries and quotes
@@ -228,6 +257,10 @@ Every project page ends with **Limits**, then **Credit** where others built part
 - Allowed: the 2px card lift, the 1.02 photo zoom, button step and press, underline and colour changes, the `#bpanel.pop` entrance and the map zoom-in on enter. All at `--dur` `--ease`.
 - Not allowed: tilt, scroll-triggered fades, parallax, glows, infinite autoplaying reels (the Builds reel is dropped).
 - `prefers-reduced-motion`: drop transforms and long animations. Keep colour, border and state changes (`.pass`, `.hit`/`.miss`, `[aria-pressed]`) so feedback still shows.
+- **No AI motion tells (Dec 31).** No element rises into place (`translateY` entrances), nothing pulses or glows (CSS or canvas `shadowBlur`), no ambient loop runs on its own behind content, and no list re-animates on every keystroke. The inner-page background canvas is one still frame of the street grid, redrawn only on resize: no drift, no scroll parallax, no lines to the cursor. The k-mer chips appear without animation. The home map's "YOU" ring and lit window are steady. Clocks show minutes, not ticking seconds.
+- **Springs (Dec 31).** Things that move (card lift, a press letting go, `#bpanel` scaling in from .96) use `--spring`: a `linear()` spring (stiffness 400, damping ratio .72, 4% overshoot, settled by `--dur-spring` 420ms), behind `@supports`, falling back to `--ease-out`. Colours and borders keep `--ease` at `--dur`.
+- **Crossfades (Dec 31).** Page changes crossfade (`@view-transition{navigation:auto}`, root at `--dur-cross`), the header holds still (`view-transition-name:top`) and the tab mark slides on the spring. Reduced motion turns view transitions off. Browsers without them load pages as before.
+- **One take (Dec 31).** An illustration plays once and holds its end state (the peptide hero gathers and stops at 9.6 s). The home city map is the exception: it's the simulation itself, with Pause and Replay.
 - Focus: `outline:2px solid var(--amber); outline-offset:3px` on everything, never removed. `#bpanel` moves focus to `#bp-title` on open and back to the canvas on close (audit P1; JS step).
 
 ### 3.11 Home page specifics
@@ -255,12 +288,19 @@ Every project page ends with **Limits**, then **Credit** where others built part
 | `.widget` gradient fill | flat `--ground-2` |
 | layered override blocks ("review fixes", "v3 editorial") | one stylesheet in token order; each selector defined once |
 | hard-coded colours and inline `style=` | tokens and utility classes |
+| Google Fonts links (Dec 31) | self-hosted `assets/fonts/` + `fonts.css` |
+| drifting background agents, scroll parallax and cursor lines on `#bg` (Dec 31) | one still frame |
+| `translateY` entrances on k-mer chips and `#bpanel`, the chip stagger (Dec 31) | no animation; `#bpanel` scales in on the spring |
+| pulsing "YOU" ring, pulsing window, canvas `shadowBlur` glows (Dec 31) | steady ring, steady light, 2px outline |
+| seconds on the Honors board clock (Dec 31) | minutes |
+| amber Honors results and jump arrows (Dec 31) | `--ink`, `--ink-3` |
+| 4px radius and system fonts on the Workshop demos (Dec 31) | `--r`, Plex and Archivo |
 
 ## 5. Must keep working
 
 Restyle freely, but don't rename or remove these. The full list is in "Site audit — Step 1".
 - **IDs:** city-wrap, city, bg, bpanel, bp-close, bp-enter, bp-kicker, bp-stat, bp-text, bp-title, bp-walk, btn-play, btn-quake, btn-replay, btn-base, walk-toggle, walk-hint, city-log, hud-clock, hud-agents, hud-talks, hud-branch, hud-hash, lightbox, board-clock, filter-count, gate, g-fill, g-score, g-verdict, g-rel, g-aff, g-ctx, g-soc, cache, h-calls, h-in, h-out, h-run, h-state, km-chips, km-in, km-stats, km-warn, pep-hero, transit, tr-b, tr-b-v, tr-depth, tr-geo, tr-p, tr-p-v, tr-play, and the `#walk` hash.
-- **Classes and states:** `.tabs [aria-current]`, `.flap`, `.pass`, `.pop`, `.panel-open`, `.walking`, `.on`, `.hit`/`.miss` on `#h-state`, `.hob-video`.
+- **Classes and states:** `.tab-mark`, `.mat`, `.nw`, `figure.chart` (Dec 31), `.tabs [aria-current]`, `.flap`, `.pass`, `.pop`, `.panel-open`, `.walking`, `.on`, `.hit`/`.miss` on `#h-state`, `.hob-video`.
 - **Data attributes:** data-auto, data-copy, data-filter, data-tags, data-video, data-poster, data-placeholder, data-optional, data-zoom, data-caption, data-close, data-open, data-preset, data-k.
 - **Queried elements:** `video[data-auto]`, `img[data-zoom]`, `img[data-optional]`, `a[data-placeholder]`, figcaption inside figures, and tr / li / figure ancestors.
 

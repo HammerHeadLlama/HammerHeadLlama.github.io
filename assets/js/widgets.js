@@ -69,7 +69,6 @@
       order.sort(function (a, b) { return counts[b] - counts[a] || (a < b ? -1 : 1); }).forEach(function (w, q) {
         var li = document.createElement('li');
         li.innerHTML = '<b>' + w + '</b><span>×' + counts[w] + '</span>';
-        if (!reduce) li.style.animationDelay = Math.min(q * 18, 400) + 'ms';
         chips.appendChild(li);
       });
       var dim = Math.pow(20, k);
@@ -117,7 +116,7 @@
       var grad = g.createRadialGradient(cx, cy, 0, cx, cy, R);
       for (var s = 0; s <= 10; s++) { var rr = s / 10, v = rr < 1 ? I(rr * rr) : 1 - U1 - U2; grad.addColorStop(rr, 'rgb(' + Math.round(255 * v) + ',' + Math.round(200 * v + 20) + ',' + Math.round(120 * v + 20) + ')'); }
       g.fillStyle = grad; g.beginPath(); g.arc(cx, cy, R, 0, 6.283); g.fill();
-      g.shadowColor = 'rgba(255,180,80,0.5)'; g.shadowBlur = 30; g.beginPath(); g.arc(cx, cy, R, 0, 6.283); g.strokeStyle = 'rgba(255,190,110,0.25)'; g.stroke(); g.shadowBlur = 0;
+      g.beginPath(); g.arc(cx, cy, R, 0, 6.283); g.strokeStyle = 'rgba(255,190,110,0.25)'; g.stroke();
       var x = -XMAX + 2 * XMAX * phase;
       // chord
       g.strokeStyle = 'rgba(98,214,245,0.25)'; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(cx - XMAX * R, cy + b * R); g.lineTo(cx + XMAX * R, cy + b * R); g.stroke(); g.setLineDash([]);
@@ -195,11 +194,13 @@
         }
       });
     }
-    function loop(now) { if (!vis) return; if (!t0) t0 = now; step((now - t0) / 1000 + 3); draw(); raf = requestAnimationFrame(loop); }
+    /* One take: the chains drift, gather and hold (T = 9.6 s is the held stretch of the 16 s cycle), then the canvas stops. */
+    var END = 9.6, done = false;
+    function loop(now) { if (!vis || done) return; if (!t0) t0 = now; var T = (now - t0) / 1000 + 3; if (T >= END) { done = true; T = END; } step(T); draw(); if (!done) raf = requestAnimationFrame(loop); }
     size(); init();
     if (reduce) { for (var q = 0; q < 300; q++) step(3 + q / 60); draw(); }
     else raf = requestAnimationFrame(loop);
-    window.addEventListener('resize', function () { size(); init(); if (reduce) { for (var q = 0; q < 300; q++) step(3 + q / 60); draw(); } });
-    if ('IntersectionObserver' in window && !reduce) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; cancelAnimationFrame(raf); if (vis) raf = requestAnimationFrame(loop); }).observe(cv);
+    window.addEventListener('resize', function () { size(); init(); if (reduce || done) { for (var q = 0; q < 300; q++) step(3 + q / 60); draw(); } });
+    if ('IntersectionObserver' in window && !reduce) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; cancelAnimationFrame(raf); if (vis && !done) raf = requestAnimationFrame(loop); }).observe(cv);
   })();
 })();

@@ -125,23 +125,23 @@
   if (bc) {
     var tick = function () {
       var d = new Date();
-      var f = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Hong_Kong', hour12: false });
+      var f = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Hong_Kong', hour12: false });
       bc.textContent = f.format(d) + ' HKT';
     };
-    tick(); setInterval(tick, 1000);
+    tick(); setInterval(tick, 15000);
   }
 
   /* ---------- Background traffic (inner pages) ---------- */
   var c = document.getElementById('bg');
   if (c && c.getContext) {
-    var g = c.getContext('2d'), W = 0, H = 0, DPR = 1, GAP = 96, agents = [], mx = -999, my = -999, raf = 0, on = true, lastT = 0;
+    var g = c.getContext('2d'), W = 0, H = 0, DPR = 1, GAP = 96, agents = [];
     var grid = document.createElement('canvas'), gg = grid.getContext('2d');
     var ANG = -0.17, cosA = Math.cos(ANG), sinA = Math.sin(ANG);
     function size() {
       DPR = Math.min(window.devicePixelRatio || 1, 2);
       W = window.innerWidth; H = window.innerHeight;
       c.width = W * DPR; c.height = H * DPR; c.style.width = W + 'px'; c.style.height = H + 'px';
-      // grid drawn once, one GAP taller so it can scroll by an offset
+      // the grid is drawn once per size, then copied into the frame
       grid.width = W * DPR; grid.height = (H + GAP * 2) * DPR;
       gg.setTransform(DPR, 0, 0, DPR, 0, 0); gg.clearRect(0, 0, W, H + GAP * 2);
       gg.strokeStyle = 'rgba(120,140,165,0.07)'; gg.lineWidth = 1;
@@ -153,48 +153,31 @@
       function r() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
       for (var q = 0; q < n; q++) {
         var gx = Math.floor(r() * (W / GAP + 6)) - 3, gy = Math.floor(r() * (H / GAP + 6)) - 3;
-        agents.push({ gx: gx, gy: gy, h: r() < 0.5, dir: r() < 0.5 ? 1 : -1, t: r(), v: 0.008 + r() * 0.012, col: r() < 0.14 ? '255,181,71' : r() < 0.3 ? '98,214,245' : '184,195,211', rand: r });
+        agents.push({ gx: gx, gy: gy, h: r() < 0.5, dir: r() < 0.5 ? 1 : -1, t: r(), col: r() < 0.14 ? '255,181,71' : r() < 0.3 ? '98,214,245' : '184,195,211' });
       }
     }
     function toScreen(x, y, off) {
       var X = x * GAP, Y = y * GAP - off;
       return [W / 2 + (X - W / 2) * cosA - (Y - H / 2) * sinA, H / 2 + (X - W / 2) * sinA + (Y - H / 2) * cosA];
     }
-    function drawBg(now) {
-      if (!reduce && on) raf = requestAnimationFrame(drawBg);
-      if (!reduce && now && now - lastT < 33) return;
-      lastT = now || 0;
-      var off = (window.scrollY * 0.12) % GAP;
+    /* One still frame of the street grid: a map behind the page, not a screensaver. No drift, no parallax
+       (DESIGN.md 3.10), no lines to the cursor. It is redrawn only when the window size changes. */
+    function drawBg() {
+      var off = 0;
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.clearRect(0, 0, c.width, c.height);
       g.drawImage(grid, 0, -(GAP - off) * DPR);
       g.setTransform(DPR, 0, 0, DPR, 0, 0);
       g.lineWidth = 1.4;
       agents.forEach(function (A) {
-        if (!reduce) {
-          A.t += A.v * A.dir;
-          if (A.t > 1 || A.t < 0) {
-            if (A.h) A.gx += A.dir; else A.gy += A.dir;
-            A.t = A.dir > 0 ? 0 : 1;
-            if (A.rand() < 0.35) { A.h = !A.h; A.t = A.dir > 0 ? 0 : 1; }
-            if (A.gx < -4 || A.gx > W / GAP + 4 || A.gy < -4 || A.gy > H / GAP + 6) A.dir *= -1;
-          }
-        }
         var px = A.h ? A.gx + A.t : A.gx, py = A.h ? A.gy : A.gy + A.t;
         var p = toScreen(px, py, off);
         var q = toScreen(A.h ? px - 0.25 * A.dir : px, A.h ? py : py - 0.25 * A.dir, off);
         g.strokeStyle = 'rgba(' + A.col + ',0.22)'; g.beginPath(); g.moveTo(q[0], q[1]); g.lineTo(p[0], p[1]); g.stroke();
         g.fillStyle = 'rgba(' + A.col + ',0.75)'; g.beginPath(); g.arc(p[0], p[1], 1.8, 0, 6.283); g.fill();
-        var dx = p[0] - mx, dy = p[1] - my, d = Math.sqrt(dx * dx + dy * dy);
-        if (d < 150) { g.strokeStyle = 'rgba(255,181,71,' + (0.28 * (1 - d / 150)) + ')'; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(mx, my); g.stroke(); }
       });
     }
-    size(); drawBg(0);
-    window.addEventListener('resize', function () { size(); if (reduce) drawBg(0); });
-    window.addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; });
-    if (reduce) window.addEventListener('scroll', function () { drawBg(0); }, { passive: true });
-    document.addEventListener('visibilitychange', function () {
-      on = !document.hidden; cancelAnimationFrame(raf); if (on && !reduce) raf = requestAnimationFrame(drawBg);
-    });
+    size(); drawBg();
+    window.addEventListener('resize', function () { size(); drawBg(); });
   }
 })();
