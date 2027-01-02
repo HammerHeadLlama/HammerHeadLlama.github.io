@@ -59,13 +59,14 @@
   /* Lightbox */
   var dlg = $('#lightbox');
   if (dlg && dlg.showModal) {
-    var img = $('img', dlg), cap = $('p', dlg);
+    var img = document.createElement('img'), cap = $('p', dlg);
     $$('img[data-zoom]').forEach(function (im) {
       im.tabIndex = 0; im.setAttribute('role', 'button');
       im.setAttribute('aria-label', 'Enlarge: ' + (im.alt || 'figure'));
       function open() {
         img.src = im.currentSrc || im.src; img.alt = im.alt;
         var fc = im.closest('figure'); cap.textContent = fc && fc.querySelector('figcaption') ? fc.querySelector('figcaption').textContent : '';
+        if (!img.parentNode) dlg.insertBefore(img, cap);
         dlg.showModal();
       }
       im.addEventListener('click', open);
@@ -74,9 +75,29 @@
     dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
   }
 
-  /* Keep the current tab in view on narrow screens */
-  var cur = $('.tabs [aria-current]');
-  if (cur && cur.parentNode.scrollWidth > cur.parentNode.clientWidth) cur.parentNode.scrollLeft = cur.offsetLeft - 16;
+  /* Show a faded edge only where another page is off screen. Measure inside
+     the nav, since the brand and the scroll area share a row on tablets. */
+  var tabs = $('.tabs');
+  if (tabs) {
+    function edges() {
+      tabs.classList.toggle('more-left', tabs.scrollLeft > 1);
+      tabs.classList.toggle('more-right', tabs.scrollWidth - tabs.clientWidth - tabs.scrollLeft > 1);
+    }
+    function revealTab() {
+      var a = $('a:focus', tabs) || $('[aria-current]', tabs);
+      if (a && tabs.scrollWidth > tabs.clientWidth) {
+        var box = tabs.getBoundingClientRect(), item = a.getBoundingClientRect();
+        if (item.left < box.left + 16 || item.right > box.right - 16)
+          tabs.scrollLeft += item.left - box.left - (box.width - item.width) / 2;
+      }
+      edges();
+    }
+    tabs.addEventListener('scroll', edges, { passive: true });
+    tabs.addEventListener('focusin', revealTab);
+    window.addEventListener('resize', revealTab);
+    if (document.fonts) document.fonts.ready.then(revealTab);
+    revealTab();
+  }
 
   /* Jump list: open on desktop, closed under 820px (DESIGN.md 3.2) */
   [['details.jump', '(max-width: 819.98px)'], ['details.hud-more', '(max-width: 999.98px)']].forEach(function (d) { var el = $(d[0]); if (!el || !window.matchMedia) return; var mq = window.matchMedia(d[1]); if (mq.matches) el.removeAttribute('open'); var reopen = function (e) { if (!e.matches) el.setAttribute('open', ''); }; if (mq.addEventListener) mq.addEventListener('change', reopen); else if (mq.addListener) mq.addListener(reopen); });
@@ -180,4 +201,23 @@
     size(); drawBg();
     window.addEventListener('resize', function () { size(); drawBg(); });
   }
+
+  /* (Jan 2) The page's grid code (the D2 in the hero address) scrambles once at load, then holds.
+     Screen readers get the real code from a hidden copy; reduced motion and no-JS show it as written. */
+  (function () {
+    var el = $('.hero .addr b'); if (!el || reduce) return;
+    var code = el.textContent, pool = 'ABCDEFG12345', t0 = null, dur = 520;
+    el.textContent = '';
+    var real = document.createElement('span'); real.className = 'sr'; real.textContent = code;
+    var shown = document.createElement('span'); shown.setAttribute('aria-hidden', 'true');
+    el.appendChild(real); el.appendChild(shown);
+    function frame(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / dur), out = '';
+      for (var i = 0; i < code.length; i++) out += p >= (i + 1) / code.length ? code.charAt(i) : pool.charAt(Math.floor(Math.random() * pool.length));
+      shown.textContent = out;
+      if (p < 1) requestAnimationFrame(frame); else el.textContent = code;
+    }
+    requestAnimationFrame(frame);
+  })();
 })();

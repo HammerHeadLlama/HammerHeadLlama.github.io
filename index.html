@@ -33,18 +33,18 @@
 <div class="city-wrap" id="city-wrap">
   <div class="shade" aria-hidden="true"></div>
   <div class="intro">
-    <p class="where"><b>MAP</b> Hong Kong, Taipei</p>
-    <div class="me"><img src="assets/img/me-face.webp" alt="Daniel Tsen" width="320" height="320"><h1>Daniel Tsen<span class="zh" lang="zh-Hant">曾浩允</span></h1></div>
-    <p class="role">Research Trainee at MIT City Science Lab @ Taipei Tech, part of the MIT Media Lab City Science network. IB Year 2 at Li Po Chun United World College of Hong Kong.</p>
-    <p class="lede">At the lab I work on an LLM agent simulation of a Taipei district. This page is a small agent city of its own. Click a building, or walk in as one of the agents.</p>
+    <p class="me"><img src="assets/img/me-face.webp" alt="" width="320" height="320"><span><b>Daniel Tsen</b> <span class="zh" lang="zh-Hant">曾浩允</span><span class="where">Hong Kong and Taipei</span></span></p>
+    <h1>I build AI agents that simulate a Taipei district.</h1>
+    <p class="role"><b>Research Trainee at MIT City Science Lab @ Taipei Tech</b>, part of the MIT Media Lab City Science network. IB Year 2 at Li Po Chun United World College of Hong Kong.</p>
+    <div class="cta"><a class="btn" href="simulation.html">See the simulation</a><button class="btn ghost" id="walk-toggle" type="button" aria-pressed="false">Walk the city</button></div>
     <ul class="proof">
-      <li><a href="simulation.html"><b>TAAI 2026</b> Presented my first-author paper as a long oral</a></li>
-      <li><a href="peptides.html"><b>Published</b> Peptide ML paper, doi:10.13021/MARS/15267</a></li>
-      <li><a href="honors.html"><b>Honors</b> HKYPT Silver, HiMCM Honorable Mention, AIME qualifier</a></li>
+      <li><a href="simulation.html"><b>TAAI 2026</b> <span>Presented my first-author paper as a long oral</span></a></li>
+      <li><a href="peptides.html"><b>Peptide ML</b> <span>Published paper, doi:10.13021/MARS/15267</span></a></li>
+      <li><a href="honors.html"><b>Honors</b> <span>HKYPT Silver, HiMCM Honorable Mention, AIME qualifier</span></a></li>
     </ul>
-    <div class="cta"><button class="btn" id="walk-toggle" type="button" aria-pressed="false">Walk in as an agent</button><a class="btn ghost" href="#start">Skip to the work ↓</a></div>
-    <p class="walk-hint" id="walk-hint" hidden><b>WALK MODE</b>Click or tap the map to walk. Arrow keys work too. Walk past other agents: if the social gate scores 0.45 or more, they stop and tell you something. Their lines are canned facts about me.</p>
+    <p class="walk-hint" id="walk-hint" hidden>Click the map or use the arrow keys to walk. When the social gate scores 0.45 or more, nearby agents share a fact about me from a fixed script.</p>
   </div>
+  <p class="map-hint">In this smaller city, open a building to see my work. <a href="#start">Or browse the projects</a>.</p>
   <div class="canvas-box">
     <canvas id="city" tabindex="0" aria-label="Interactive city map. Press Enter to cycle through buildings, arrow keys to walk. The same pages are linked below the map and in the tabs at the top."></canvas>
     <div id="bpanel" role="region" aria-live="polite" aria-labelledby="bp-title" hidden>
@@ -122,8 +122,8 @@
       <h2 id="now-h">What I’m doing now</h2>
       <ul class="now">
         <li><span>Nov 20–21</span><p>Presented my first-author paper at the TAAI 2026 High School Special Session in New Taipei City. Long oral, 12 minutes plus 2 of Q&amp;A, in English.</p></li>
-        <li><span>This term</span><p>Still at the lab part-time alongside IB Year 2, scaling the simulation to more agents and more of the city.</p></li>
-        <li><span>In progress</span><p>Designing a 3D-printable equatorial mount and telescope in Fusion 360, based on the OpenAstroTech community.</p></li>
+        <li class="live"><span>This term</span><p>Still at the lab part-time alongside IB Year 2, scaling the simulation to more agents and more of the city.</p></li>
+        <li class="live"><span>In progress</span><p>Designing a 3D-printable equatorial mount and telescope in Fusion 360, based on the OpenAstroTech community.</p></li>
         <li><span>Since Sep 2024</span><p>Running the LPC Robotics Club, the school’s first. I founded it and still mentor it.</p></li>
       </ul>
     </div>
@@ -131,11 +131,11 @@
 </main>
 <footer class="foot">
   <div class="foot-in">
-    <span>Daniel Tsen · Hong Kong · updated Nov 2026</span>
+    <span>Daniel Tsen, Hong Kong. Updated Nov 2026</span>
     <span class="foot-links"><a href="mailto:daniel.tsen9708@gmail.com">daniel.tsen9708@gmail.com</a><a href="https://www.linkedin.com/in/daniel-tsen-28a840286/" data-placeholder rel="noopener">LinkedIn</a><a href="assets/Daniel-Tsen-CV.pdf">CV (PDF)</a><a href="index.html">Back to the map</a></span>
   </div>
 </footer>
-<dialog id="lightbox" aria-label="Enlarged figure"><button class="btn small ghost" type="button" data-close>Close</button><img alt=""><p></p></dialog>
+<dialog id="lightbox" aria-label="Enlarged figure"><button class="btn small ghost" type="button" data-close>Close</button><p></p></dialog>
 <script src="assets/js/site.js" defer></script>
 <script src="assets/js/city.js" defer></script>
 </body>

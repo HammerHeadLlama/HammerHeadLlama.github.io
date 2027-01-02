@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare two Euler methods on the same spring and see how their orbits and energies change.">
+<title>The spring that pays you · F4 Workshop</title>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<style>
+/* Hallmark · app · Workshop · a live experiment with its controls */
+ /* Critique: put the apparatus and its measured response ahead of the navigation. */
+:root{
+  color-scheme:dark;
+  --paper:#090d15;--surface:#121b27;--ink:#eff5fa;--muted:#bdcbd8;--rule:#374859;
+  --control:#65788b;--signal:#FFB547;--ref:#62D6F5;--grid:#26303b;
+  --axis:#587082;--glass:#102736;--ticks:#5194ac;--plot:#405569;
+  --ui:"IBM Plex Sans",system-ui,sans-serif;--data:"IBM Plex Mono",ui-monospace,Consolas,monospace;--display:"Archivo","IBM Plex Sans",system-ui,sans-serif;--r:2px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:auto;padding:8px clamp(16px,4vw,44px) 40px;max-width:1060px;background:var(--paper);color:var(--ink);font:16px/1.5 var(--ui);font-variant-numeric:tabular-nums}
+header,.line,.switch{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{font-size:14px;color:var(--muted);border-bottom:1px solid var(--rule)}
+a{display:inline-flex;align-items:center;color:var(--ref);text-underline-offset:.2em}
+h1{font-size:clamp(29px,4vw,46px);line-height:1.12;margin:24px 0 8px;font-family:var(--display);font-stretch:110%;font-weight:700;letter-spacing:-.02em;min-width:0;overflow-wrap:break-word;text-wrap:balance}
+p{color:var(--muted);max-width:68ch;margin:6px 0 20px;text-wrap:pretty}
+svg{display:block;width:100%}
+small{color:var(--muted);font-size:14px}
+button,a,input,summary{min-height:44px;cursor:pointer}
+button{font:600 15px/1.35 var(--ui);padding:10px 14px;color:var(--ink);background:var(--surface);border:1px solid var(--control);border-radius:var(--r)}
+button[aria-pressed=true],#toggle{background:var(--signal);color:var(--paper);border-color:var(--signal)}
+input{accent-color:var(--signal);width:100%;margin:0;display:block}
+input:disabled{cursor:default}
+output{color:var(--ref);font-weight:600}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+::selection{background:var(--ref);color:var(--paper)}
+@media(hover:hover){button:hover{border-color:var(--ref);box-shadow:0 2px 0 var(--ref)}a:hover,summary:hover{color:var(--signal)}}
+button:active{box-shadow:inset 0 0 0 2px var(--paper)}
+details{margin-top:24px;border-top:1px solid var(--rule)}
+summary{padding:12px 0;font-weight:600}
+.reading{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+strong{font-size:clamp(26px,3.5vw,36px);line-height:1.2;font-weight:600;color:var(--signal)}
+@media(max-width:620px){h1{margin-top:16px}header{font-size:13px}p{margin-bottom:16px}}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:5%;align-items:center}
+figure{margin:0}
+figcaption{font-size:14px}
+b{color:var(--ref);font-weight:500}
+b:last-child{color:var(--signal)}
+b::before{content:"";display:inline-block;width:18px;border-top:2px dashed currentColor;vertical-align:middle;margin-right:5px}
+b:last-child::before{border-top-style:solid}
+button{flex:1;padding-inline:6px}
+code{display:block;padding:10px 0 14px;color:var(--signal);font:15px/1.5 var(--data)}
+input{margin-bottom:8px}
+@media(max-width:760px){
+  main{display:block}
+  figure{max-width:340px;margin:0 auto 18px}
+  figcaption,figcaption small{font-size:13px}
+  .reading{gap:8px}
+  label.line{font-size:15px}
+}
+</style>
+<header><a href="builds.html#more">Workshop</a><span>Numerical methods</span></header>
+<h1>The spring that pays you</h1>
+<p>Why does a simulated spring gain energy? Switch between the old and new velocity and watch the orbit.</p>
+<main>
+<figure>
+<svg viewBox="-180 -180 360 360" role="img" aria-label="Phase portrait. Horizontal displacement and vertical velocity. The dashed circle is the exact orbit.">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)"/></pattern></defs>
+<rect x="-168" y="-168" width="336" height="336" fill="url(#grid)"/>
+<path d="M0 -161V161M-161 0H161" fill="none" stroke="var(--axis)"/>
+<circle id="exact" fill="none" stroke="var(--ref)" stroke-width="2" stroke-dasharray="4 4"/>
+<polyline id="orbit" stroke="var(--signal)" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<circle id="truth" fill="var(--ref)" r="4"/><circle id="tip" fill="var(--signal)" stroke="var(--paper)" r="5"/>
+<g fill="var(--muted)" font-family="var(--data)" font-size="11"><text x="7" y="-153">v (m/s)</text><text x="132" y="-7">x (m)</text><text id="tick" y="15"/></g>
+</svg>
+<figcaption class="line"><b>Exact</b><small id="extent"></small><b>Model</b></figcaption>
+</figure>
+<section>
+<div class="reading"><small>Energy relative to start</small><strong id="ratio"></strong></div>
+<p id="explain"></p>
+<div class="switch"><button id="old" aria-pressed="true">Old velocity</button><button id="fresh" aria-pressed="false">New velocity</button></div>
+<code id="formula"></code>
+<label class="line" for="step">Step size <output id="dt"></output></label>
+<input id="step" type="range" min="2" max="40" value="16">
+<label class="line" for="count">Time <output id="time"></output></label>
+<input id="count" type="range" min="0" max="79" value="39">
+<div class="switch"><button id="play">Play</button><button id="reset">Reset</button></div>
+</section>
+</main>
+<details><summary>Where does the extra energy come from?</summary>
+<p>A 1 kg mass starts at rest, displaced 1 m on a 1 N/m spring. The exact solution is x = cos(t), v = −sin(t) in SI units. Each dot is a state of the spring. Distance squared from the origin measures energy relative to its starting value.</p>
+<p>Both methods update velocity with v′ = v − hx. Explicit Euler moves using the old velocity, so x′ = x + hv. Square both new values and add them. The cross terms cancel and you get (1 + h²)(x² + v²). The computer multiplies the energy by the same factor at every step.</p>
+<p>Symplectic Euler uses x′ = x + hv′ instead. It preserves x² + v² − hxv, so the energy can wobble but stays bounded for 0 &lt; h &lt; 2. Watch the blue dot to see how much timing error remains. Each step size spans about two periods. The axes fit both methods for the selected step size.</p>
+</details>
+<script id="model">
+function simulate(h,n,fresh){
+  let x=1,v=0;
+  const path=[[x,v]];
+  for(let i=0;i<n;i++){
+    const next=v-h*x;
+    x+=h*(fresh?next:v);
+    v=next;
+    path.push([x,v]);
+  }
+  return path;
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+let fresh=false, timer;
+function pause(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function draw(){
+  const h=+$('step').value/100, n=+$('count').value, t=n*h;
+  const path=simulate(h,n,fresh), [x,v]=path[n];
+  const span=Math.ceil(10*Math.max(1.2,(1+h*h)**(Number($('count').max)/2)))/10;
+  const scale=142/span;
+  $('extent').textContent='±'+span.toFixed(1)+' per axis';
+  $('exact').setAttribute('r',scale);
+  $('tick').setAttribute('x',scale); $('tick').textContent='1';
+  $('orbit').setAttribute('points',path.map(([a,b])=>[a*scale,-b*scale].join(',')).join(' '));
+  for(const [id,a,b] of [['truth',Math.cos(t),-Math.sin(t)],['tip',x,v]]){
+    $(id).setAttribute('cx',scale*a); $(id).setAttribute('cy',-scale*b);
+  }
+  $('ratio').textContent=(x*x+v*v).toFixed(4)+'×';
+  $('explain').textContent=fresh?'Symplectic Euler keeps the orbit bounded. Energy still oscillates.':'Explicit Euler adds '+(100*h*h).toFixed(2)+'% each step. The spring has no power source.';
+  $('dt').textContent=h.toFixed(2)+' s'; $('time').textContent=t.toFixed(2)+' s ('+n+' steps)';
+  $('formula').textContent='x_new = x + h × '+(fresh?'v_new':'v_old');
+  $('old').setAttribute('aria-pressed',!fresh); $('fresh').setAttribute('aria-pressed',fresh);
+}
+$('old').onclick=()=>{fresh=false;draw()};
+$('fresh').onclick=()=>{fresh=true;draw()};
+$('step').oninput=()=>{
+  pause();
+  const progress=$('count').value/$('count').max;
+  $('count').max=Math.round(400*Math.PI/$('step').value);
+  $('count').value=Math.round(progress*$('count').max);
+  draw();
+};
+$('count').oninput=()=>{pause();draw()};
+$('reset').onclick=()=>{pause();$('count').value=0;draw()};
+$('play').onclick=()=>{
+  if(timer)return pause();
+  const count=$('count');
+  if(count.value===count.max)count.value=0;
+  $('play').textContent='Pause';
+  timer=setInterval(()=>{count.stepUp();draw();if(count.value===count.max)pause()},Math.max(16,8000/count.max));
+};
+draw();
+</script>
+</html>
+

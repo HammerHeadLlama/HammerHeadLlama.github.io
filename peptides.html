@@ -37,7 +37,10 @@
     <div class="title">
       <h1>Peptide <span class="nw">self-assembly</span> from sequence</h1>
       <p class="lede">Some short peptides assemble into ordered nanostructures on their own. Most don’t. I built three pipelines that predict which, from the amino-acid sequence alone.</p>
-      <p class="meta"><b>NextGen Science: Machine Learning &amp; Bioinformatics</b>, George Mason University Young Scholars Research Program · Oct to Dec 2025 · with Christopher Lockhart · Orange Data Mining, Python</p>
+      <details class="context">
+        <summary>Research program and tools</summary>
+        <p class="meta"><b>NextGen Science: Machine Learning &amp; Bioinformatics</b>, George Mason University Young Scholars Research Program<br>Oct to Dec 2025<br>with Christopher Lockhart<br>Orange Data Mining, Python</p>
+      </details>
     </div>
     <div class="plate"><svg class="map" viewBox="0 0 316 228" width="316" height="228" role="img" aria-label="Map: Bio Lab at grid B2" focusable="false"><rect class="blk" x="8" y="8" width="36" height="36"/><rect class="blk" x="52" y="8" width="36" height="36"/><rect class="blk" x="96" y="8" width="36" height="36"/><rect class="blk" x="140" y="8" width="36" height="36"/><rect class="blk" x="184" y="8" width="36" height="36"/><rect class="blk" x="228" y="8" width="36" height="36"/><rect class="blk" x="272" y="8" width="36" height="36"/><rect class="blk" x="8" y="52" width="36" height="36"/><rect class="blk" x="52" y="52" width="36" height="36"/><rect class="blk" x="96" y="52" width="36" height="36"/><rect class="blk" x="140" y="52" width="36" height="36"/><rect class="blk" x="184" y="52" width="36" height="36"/><rect class="blk" x="228" y="52" width="36" height="36"/><rect class="blk" x="272" y="52" width="36" height="36"/><rect class="blk" x="8" y="96" width="36" height="36"/><rect class="blk" x="52" y="96" width="36" height="36"/><rect class="blk" x="96" y="96" width="36" height="36"/><rect class="blk" x="140" y="96" width="36" height="36"/><rect class="blk" x="184" y="96" width="36" height="36"/><rect class="blk" x="228" y="96" width="36" height="36"/><rect class="blk" x="272" y="96" width="36" height="36"/><rect class="blk" x="8" y="140" width="36" height="36"/><rect class="blk" x="52" y="140" width="36" height="36"/><rect class="blk" x="96" y="140" width="36" height="36"/><rect class="blk" x="140" y="140" width="36" height="36"/><rect class="blk" x="184" y="140" width="36" height="36"/><rect class="blk" x="228" y="140" width="36" height="36"/><rect class="blk" x="272" y="140" width="36" height="36"/><rect class="blk" x="8" y="184" width="36" height="36"/><rect class="blk" x="52" y="184" width="36" height="36"/><rect class="blk" x="96" y="184" width="36" height="36"/><rect class="blk" x="140" y="184" width="36" height="36"/><rect class="blk" x="184" y="184" width="36" height="36"/><rect class="blk" x="228" y="184" width="36" height="36"/><rect class="blk" x="272" y="184" width="36" height="36"/><rect class="bld here" x="58" y="58" width="24" height="24"/><rect class="here-in" x="63" y="63" width="14" height="14"/><rect class="bld" x="146" y="58" width="24" height="24"/><rect class="bld" x="234" y="14" width="24" height="24"/><rect class="bld" x="234" y="146" width="24" height="24"/><rect class="bld" x="58" y="146" width="24" height="24"/><rect class="bld" x="146" y="146" width="24" height="24"/><rect class="bld" x="278" y="102" width="24" height="24"/></svg><p><span>You are here</span><b>B2 Bio Lab</b></p></div>
     <figure class="lead hero-canvas"><canvas id="pep-hero" aria-hidden="true"></canvas><figcaption class="w-note">Illustration. Some chains find each other and stack, most drift past.</figcaption></figure>
@@ -63,7 +66,7 @@
     <p class="idx"><span><b>B2</b>.1</span><small>Cross-validated</small></p>
     <div class="body">
       <h2 id="res-h">All three above AUC 0.99</h2>
-      <div class="tbl-wrap"><table class="tbl">
+      <div class="tbl-wrap" tabindex="0" role="region" aria-labelledby="res-h"><table class="tbl">
         <thead><tr><th scope="col">Pipeline</th><th scope="col">Best model</th><th scope="col">CV AUC</th><th scope="col">Other metrics</th></tr></thead>
         <tbody>
           <tr><td>Physicochemical descriptors</td><td>AdaBoost</td><td class="n">0.996</td><td class="n">CA 0.979, F1 0.979, MCC 0.958</td></tr>
@@ -145,11 +148,11 @@
 </main>
 <footer class="foot">
   <div class="foot-in">
-    <span>Daniel Tsen · Hong Kong · updated Nov 2026</span>
+    <span>Daniel Tsen, Hong Kong. Updated Nov 2026</span>
     <span class="foot-links"><a href="mailto:daniel.tsen9708@gmail.com">daniel.tsen9708@gmail.com</a><a href="https://www.linkedin.com/in/daniel-tsen-28a840286/" data-placeholder rel="noopener">LinkedIn</a><a href="assets/Daniel-Tsen-CV.pdf">CV (PDF)</a><a href="index.html">Back to the map</a></span>
   </div>
 </footer>
-<dialog id="lightbox" aria-label="Enlarged figure"><button class="btn small ghost" type="button" data-close>Close</button><img alt=""><p></p></dialog>
+<dialog id="lightbox" aria-label="Enlarged figure"><button class="btn small ghost" type="button" data-close>Close</button><p></p></dialog>
 <script src="assets/js/site.js" defer></script>
 <script src="assets/js/widgets.js" defer></script>
 </body>

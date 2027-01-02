@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rotate a polarizer between crossed filters to see how much light reaches the detector.">
+<title>Light through black · F4 Workshop</title>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<style>
+/* Hallmark · app · Workshop · a live experiment with its controls */
+ /* Critique: put the apparatus and its measured response ahead of the navigation. */
+:root{
+  color-scheme:dark;
+  --paper:#090d15;--surface:#121b27;--ink:#eff5fa;--muted:#bdcbd8;--rule:#374859;
+  --control:#65788b;--signal:#FFB547;--ref:#62D6F5;--grid:#26303b;
+  --axis:#587082;--glass:#102736;--ticks:#5194ac;--plot:#405569;
+  --ui:"IBM Plex Sans",system-ui,sans-serif;--data:"IBM Plex Mono",ui-monospace,Consolas,monospace;--display:"Archivo","IBM Plex Sans",system-ui,sans-serif;--r:2px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:auto;padding:8px clamp(16px,4vw,44px) 40px;max-width:1060px;background:var(--paper);color:var(--ink);font:16px/1.5 var(--ui);font-variant-numeric:tabular-nums}
+header,.line,.switch{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{font-size:14px;color:var(--muted);border-bottom:1px solid var(--rule)}
+a{display:inline-flex;align-items:center;color:var(--ref);text-underline-offset:.2em}
+h1{font-size:clamp(29px,4vw,46px);line-height:1.12;margin:24px 0 8px;font-family:var(--display);font-stretch:110%;font-weight:700;letter-spacing:-.02em;min-width:0;overflow-wrap:break-word;text-wrap:balance}
+p{color:var(--muted);max-width:68ch;margin:6px 0 20px;text-wrap:pretty}
+svg{display:block;width:100%}
+small{color:var(--muted);font-size:14px}
+button,a,input,summary{min-height:44px;cursor:pointer}
+button{font:600 15px/1.35 var(--ui);padding:10px 14px;color:var(--ink);background:var(--surface);border:1px solid var(--control);border-radius:var(--r)}
+button[aria-pressed=true],#toggle{background:var(--signal);color:var(--paper);border-color:var(--signal)}
+input{accent-color:var(--signal);width:100%;margin:0;display:block}
+input:disabled{cursor:default}
+output{color:var(--ref);font-weight:600}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+::selection{background:var(--ref);color:var(--paper)}
+@media(hover:hover){button:hover{border-color:var(--ref);box-shadow:0 2px 0 var(--ref)}a:hover,summary:hover{color:var(--signal)}}
+button:active{box-shadow:inset 0 0 0 2px var(--paper)}
+details{margin-top:24px;border-top:1px solid var(--rule)}
+summary{padding:12px 0;font-weight:600}
+.reading{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+strong{font-size:clamp(26px,3.5vw,36px);line-height:1.2;font-weight:600;color:var(--signal)}
+@media(max-width:620px){h1{margin-top:16px}header{font-size:13px}p{margin-bottom:16px}}
+section{padding:18px 0 20px;border-block:1px solid var(--rule)}
+section>svg{margin-block:6px;overflow:visible}
+.labels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;color:var(--muted);font-size:14px}
+b{display:block;font-weight:600;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%;margin-top:24px}
+#degrees{font-size:20px}
+#hint{margin:12px 0 0}
+@media(max-width:670px){
+  .grid{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:16px}
+  section{padding-block:14px}
+  .reading{display:grid;gap:2px}
+  #toggle{max-width:48%;padding-inline:8px}
+  .labels{font-size:13px}
+}
+</style>
+<header><a href="builds.html#more">Workshop</a><span>Optics</span></header>
+<h1>Light through black</h1>
+<p>Two crossed filters block the beam. Can adding a filter between them let light through? Remove it and put it back to compare.</p>
+<main>
+<section aria-label="Optical path">
+<div class="line"><div class="reading"><small>Light detected</small><strong id="reading" aria-live="polite"></strong></div><button id="toggle"></button></div>
+<svg viewBox="0 0 600 142" role="img" aria-label="Light travels from left to right. Lines across the discs show pass axes. Beam thickness shows intensity.">
+<defs><g id="disc"><circle r="49" fill="var(--glass)" stroke="var(--ref)" stroke-width="2"/><path d="M0 -43V43" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M-22 -35V35 M22 -35V35 M-34 -24V24 M34 -24V24" stroke="var(--ticks)" stroke-width="2"/></g></defs>
+<path d="M0 71H600" stroke="var(--axis)" stroke-dasharray="4 5"/>
+<g stroke="var(--signal)"><path id="source" d="M0 71H100"/><path id="first" d="M100 71H300"/><path id="middle" d="M300 71H500"/><path id="last" d="M500 71H600"/></g>
+<use href="#disc" x="100" y="71"/><use id="rotor" href="#disc"/><use href="#disc" transform="translate(500 71) rotate(90)"/>
+</svg>
+<div class="labels"><div>Vertical<b id="v"></b></div><div id="mid"></div><div>Horizontal<b id="h"></b></div></div>
+</section>
+<div class="grid"><div>
+<div class="line"><label for="angle">Middle axis from vertical</label><output id="degrees" for="angle"></output></div>
+<input type="range" id="angle" min="0" max="90" value="45">
+<div class="line"><small>Vertical</small><small>Horizontal</small></div>
+<p id="hint"></p></div>
+<div><small>Light detected as the middle filter turns</small>
+<svg viewBox="0 0 320 110" aria-label="Transmission curve and current setting" role="img">
+<path stroke="var(--plot)" d="M5 8V100H315 M5 54H315" fill="none"/>
+<path id="curve" fill="none" stroke="var(--ref)" stroke-width="3"/><circle id="dot" r="5" fill="var(--signal)"/></svg></div></div>
+<details><summary>Why does the extra filter help?</summary>
+<p>Unpolarized light loses half its intensity at the first ideal polarizer. Each later filter passes the squared projection onto its axis. The middle filter turns the transmitted polarization, giving it a horizontal component that can pass the final filter.</p>
+<p>For middle angle θ from vertical, the output fraction is ½ cos²θ sin²θ. The peak occurs halfway between the axes. Real filters also absorb light and can leak a little through crossed axes.</p></details>
+</main>
+<script id="model">
+function trace(deg, inserted){
+  const radians=deg*Math.PI/180;
+  const vertical=1/2;
+  const between=inserted ? vertical*Math.cos(radians)**2 : vertical;
+  const out=inserted && deg!==90 ? between*Math.sin(radians)**2 : 0;
+  return [1,vertical,between,out];
+}
+</script>
+<script>
+const el=id=>document.getElementById(id), slider=el('angle');
+let active=true;
+const pct=n=>(100*n).toFixed(2)+'%';
+function render(){
+  const a=+slider.value, rays=trace(a,active);
+  ['source','first','middle','last'].forEach((name,i)=>el(name).setAttribute('stroke-width',64*rays[i]));
+  el('rotor').style.display=active?'':'none';
+  el('rotor').setAttribute('transform','translate(300 71) rotate('+a+')');
+  el('v').textContent=pct(rays[1]);
+  el('mid').innerHTML=(active?a+'°':'Bypass')+'<b>'+pct(rays[2])+'</b>';
+  el('reading').textContent=el('h').textContent=pct(rays[3]);
+  el('toggle').textContent=active?'Remove middle filter':'Insert middle filter';
+  slider.disabled=!active;
+  el('degrees').textContent=active?a+'°':'Off';
+  el('hint').textContent=!active?'The vertical beam has no horizontal component. Insert the middle filter to rotate its polarization.':
+    a===45?'Peak transmission. Each of the last two filters passes half the light it receives.':
+    a<45?'Turn toward horizontal to let more light through the final filter.':'Turn back toward vertical to let more light through the middle filter.';
+  const limit=+slider.max, peak=trace(limit/2,true)[3];
+  const x=i=>5+310*i/limit, y=i=>100-90*trace(i,active)[3]/peak;
+  el('curve').setAttribute('d',Array.from({length:limit+1},(_,i)=>(i?'L':'M')+x(i)+' '+y(i)).join(' '));
+  el('dot').setAttribute('cx',x(a));el('dot').setAttribute('cy',y(a));
+}
+el('toggle').onclick=()=>{active=!active;render()};
+slider.oninput=render;render();
+</script></html>

@@ -8,7 +8,39 @@ The idea: the site is the city on the home map. Each inner page is the inside of
 
 Dec 31, 2026 design pass (from Daniel's saved design links: heyyashd's motion tells, charles.unemployed's unslop steps, arshan.adili's tab bar): fonts self-hosted, one accent variable, springs and crossfades, still background, plain SVG charts, tab polish. The rules it added are marked **(Dec 31)** below.
 
+Jan 2, 2027 redesign (Daniel: the site "looks like pure slop"): the first screen says what he builds, contrast and type scale go up, and project pages open as a story. Its rules are in **§ 0** below and marked **(Jan 2)**; where § 0 and an older rule disagree, § 0 wins.
+
 Facts come from "Verified record + story beats + held list" only. This file defines no copy. Labels in examples are taken from the current pages.
+
+---
+
+## 0. Jan 2, 2027 rules (override older rules where they differ)
+
+**Surfaces lifted off the navy.** `--ground #0A0D12`, `--ground-2 #0F141B`, `--panel-solid #161D27`, new `--panel-2 #1C2430` (raised: the "My part" story panel, active rows), `--line #263140`, `--line-2 #36445A`, `--line-control #6A778A` (3.73:1 on panel). Ink: `--ink #EEF1F5`, `--ink-2 #BCC4CF`, `--ink-3 #949EAE`.
+
+| Text (Jan 2) | on --ground | on --ground-2 | on --panel | on --panel-2 |
+|---|---|---|---|---|
+| --ink | 17.18 | 16.31 | 14.96 | 13.79 |
+| --ink-2 | 11.06 | 10.50 | 9.63 | 8.88 |
+| --ink-3 | 7.19 | 6.83 | 6.26 | 5.77 |
+| --amber | 11.08 | 10.52 | 9.65 | 8.89 |
+| --cyan | 11.54 | 10.96 | 10.05 | 9.27 |
+| --live | 12.36 | 11.74 | 10.76 | 9.92 |
+| --red | 6.92 | 6.57 | 6.03 | 5.55 |
+
+**Second accent: live.** `--live #7BE3A0` marks things running right now: the home HUD clock and agent count, and the current items in "What I'm doing now" (`li.live`). Never a button, a link, "you are here", a result or decoration. Amber keeps its meaning (you, here, interactive); cyan keeps data; red keeps events.
+
+**Type scale up.** Body `--t-17` is now 18px, captions and meta `--t-14` 15px, the floor `--t-12` 13px, `--t-21` 22px, `--t-28` 30px, h2 up to 44px. New `--t-hero` (40 to 56px) for the home headline only.
+
+**Mono only for codes and data.** New `--label` (the body face) for every label, caption label, table head, `dt`, key word, date, step and kicker. No uppercase, no tracking. Mono stays for grid codes (`D2`, `D2.1`, tab codes), the HUD, hashes, formulas, readouts, `output` values and `code`. A card meta line is body-face text with the code alone in mono amber. Canvas labels on the home map are sentence case in Plex Sans 600 at 14px (13px under 700px): "Bio Lab", not "BIO LAB". The building panel kicker reads "D2 Lab, Urban simulation".
+
+**Home first screen (3.11).** Top to bottom in a left column (`--intro-w` = min(520px, 40vw)): a byline (52px avatar, the name in Archivo at `--t-21`, 曾浩允, "Hong Kong and Taipei"), the **h1 headline saying what he builds** at `--t-hero`, max 13ch, one role line at body size (the lab in `--ink`, the rest `--ink-2`), the actions (primary "See the simulation", ghost "Walk the city"), then the three proof rows. Test: a cold reader names what he builds within 5 seconds. The map starts where that column ends (city.js reads the intro's right edge), so no building sits under text; the HUD sits under the map only, the live feed first. The map is brighter: streets, roofs, walls, river, park and landmark edges are lifted, and the night overlay is .2, not .34. "In this smaller city, open a building to see my work" sits on the map as a hint, with the link to the project list. Under 1000px the canvas is up to 520px tall.
+
+**Project story (new 3.2b).** Every project page opens with a story right under the hero, before the key and the jump list: `section.story > ol.steps-story` with four `li.step`: **1 The ask** (the real request, in the owner's words), **2 Work underway** (a screenshot or recording still from the build), **3 The result**, **4 My part** (three lines on what he built, then "A limit I fixed" in a `.fixed` box, then who else built what, linking to Credit). Facts only from the page's own sections. Text steps are filled panels; picture steps are `.open` (no fill, no border), so no card frames a framed image. "My part" is `.mine`: `--panel-2`, a 2px amber left rule and an amber step number, because amber means you. Two columns at ≥820px in the title column, one column below. The hero also carries a visible **role line** (`p.role-line`: "My role:" in amber, a 2px amber left rule) so the role is readable on the first screen at 390px. Simulation is the first page built this way; Peptides, Exoplanet and Builds follow the same pattern.
+
+**Two one-take touches, both off under reduced motion.** (1) The building panel's border carries one amber beam round it when it opens (`#bpanel.pop::before`, a conic-gradient segment masked to a 2px border, 1.2 s, then gone). It is a bright segment, not a blur: still no `0 0 Npx` glows. (2) The hero grid code (`.hero .addr b`) scrambles once at load for 0.5 s, then holds; a hidden copy carries the real code for screen readers, and without JS or with reduced motion it shows as written.
+
+**Bylines.** No middle-dot strings in the footer or the phone address line: "Daniel Tsen, Hong Kong. Updated Nov 2026"; the address reads "D2 Lab, Urban Informatics".
 
 ---
 
@@ -140,7 +172,7 @@ Rules: no text at reduced opacity (the `#city-log li` opacity .6 goes; use `--in
 - **Self-hosted (Dec 31).** All four families are woff2 files in `assets/fonts/` (OFL 1.1, `OFL.txt`), declared in `assets/css/fonts.css`, which every page links before `site.css`. The Archivo and Plex Sans latin files are preloaded. No page loads anything from Google, so the site looks the same offline and on any Windows install (where the old fallback was Segoe UI). Subsets: latin, latin-ext, greek (Δ δ θ ρ on the science pages) and symbols2 (arrows). The two Workshop demos use the same files.
 - **Noto Sans TC**: a 27-character subset file. It must hold every CJK character used on the site; rebuild it whenever copy adds one (steps in `assets/fonts/README.md`).
 - **Numbers (Dec 31):** figures that sit in columns or change while you watch use `font-variant-numeric:tabular-nums` (stats, tables, dates, HUD, readouts, outputs, chart text). Live counters also get a fixed-width slot (`min-width` in `ch`, right-aligned) so a new digit never pushes the next label sideways.
-- Floor: nothing functional under 12px (`--t-12`). Mono uppercase only at `--t-12` with `letter-spacing:.06em`, and only for codes, table heads and `dt` labels.
+- Floor: nothing functional under 13px (`--t-12`, Jan 2). **(Jan 2)** No mono uppercase labels: table heads, `dt` and the key word are the body face, sentence case (§ 0).
 - Headings: `text-wrap:balance`, `letter-spacing:-.015em` (h1 `-.02em`), h2 `max-width:20ch`, h1 `max-width:16ch`.
 - Body measure `max-width:42rem`.
 
@@ -285,6 +317,9 @@ Every project page ends with **Limits**, then **Credit** where others built part
 | 1px `--line` top border on sections | street divider (3.3) |
 | amber dates on `.log` | `--ink-3` mono dates (3.6b) |
 | "Back to the city map" next-stop card | footer link only (3.8) |
+| mono uppercase tracked labels (`.key-k`, `dt`, table heads), mono figure labels and tags (Jan 2) | `--label` body face, sentence case (§ 0) |
+| home h1 = the name; hero lead photo on Simulation (Jan 2) | headline saying what he builds; the photo moves into story step 3 (§ 0) |
+| uppercase mono canvas labels (Jan 2) | sentence-case Plex Sans labels |
 | `.widget` gradient fill | flat `--ground-2` |
 | layered override blocks ("review fixes", "v3 editorial") | one stylesheet in token order; each selector defined once |
 | hard-coded colours and inline `style=` | tokens and utility classes |
@@ -300,7 +335,7 @@ Every project page ends with **Limits**, then **Credit** where others built part
 
 Restyle freely, but don't rename or remove these. The full list is in "Site audit — Step 1".
 - **IDs:** city-wrap, city, bg, bpanel, bp-close, bp-enter, bp-kicker, bp-stat, bp-text, bp-title, bp-walk, btn-play, btn-quake, btn-replay, btn-base, walk-toggle, walk-hint, city-log, hud-clock, hud-agents, hud-talks, hud-branch, hud-hash, lightbox, board-clock, filter-count, gate, g-fill, g-score, g-verdict, g-rel, g-aff, g-ctx, g-soc, cache, h-calls, h-in, h-out, h-run, h-state, km-chips, km-in, km-stats, km-warn, pep-hero, transit, tr-b, tr-b-v, tr-depth, tr-geo, tr-p, tr-p-v, tr-play, and the `#walk` hash.
-- **Classes and states:** `.tab-mark`, `.mat`, `.nw`, `figure.chart` (Dec 31), `.tabs [aria-current]`, `.flap`, `.pass`, `.pop`, `.panel-open`, `.walking`, `.on`, `.hit`/`.miss` on `#h-state`, `.hob-video`.
+- **Classes and states:** `.story`, `.steps-story`, `.step`, `.open`, `.mine`, `.did`, `.fixed`, `.role-line`, `.map-hint`, `li.live`, `--live` (Jan 2), `.tab-mark`, `.mat`, `.nw`, `figure.chart` (Dec 31), `.tabs [aria-current]`, `.flap`, `.pass`, `.pop`, `.panel-open`, `.walking`, `.on`, `.hit`/`.miss` on `#h-state`, `.hob-video`.
 - **Data attributes:** data-auto, data-copy, data-filter, data-tags, data-video, data-poster, data-placeholder, data-optional, data-zoom, data-caption, data-close, data-open, data-preset, data-k.
 - **Queried elements:** `video[data-auto]`, `img[data-zoom]`, `img[data-optional]`, `a[data-placeholder]`, figcaption inside figures, and tr / li / figure ancestors.
 
